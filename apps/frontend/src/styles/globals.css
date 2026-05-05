@@ -1,0 +1,540 @@
+/* Google Fonts: Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BetStake 2026 — Neon Void Design System
+   ============================================================ */
+
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+:root {
+  /* Surface tiers */
+  --void: #0D0D0F;
+  --surface-1: #111114;
+  --surface-2: #16161A;
+  --surface-3: #1C1C22;
+  --surface-4: #25252D;
+
+  /* Accents */
+  --primary: #7C3AED;
+  --primary-light: #A855F7;
+  --primary-glow: #BD9DFF;
+  --secondary: #06B6D4;
+  --success: #10B981;
+  --error: #EF4444;
+  --warning: #F59E0B;
+  --gold: #FFD700;
+
+  /* Text */
+  --text-primary: #F5F5F7;
+  --text-secondary: #ADAAAD;
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  /* Glass */
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(22, 22, 26, 0.7);
+  --glass-blur: 24px;
+
+  /* Spacing */
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --radius-pill: 9999px;
+  --radius-input: 8px;
+}
+
+/* ============================================================
+   Base Styles
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--void);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Tabular numbers for stats and money */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   Scrollbar Styling
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-4);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) var(--void);
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================
+   Glassmorphism Utilities
+   ============================================================ */
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-heavy {
+    background: rgba(22, 22, 26, 0.85);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--glass-border);
+  }
+
+  .glass-light {
+    background: rgba(22, 22, 26, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+  }
+
+  /* Ghost border (subtle, not hard) */
+  .ghost-border {
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .ghost-border-hover:hover {
+    border-color: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Gradient text helper */
+  .gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Neon glow effects */
+  .glow-primary {
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.2);
+  }
+
+  .glow-success {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.15);
+  }
+
+  .glow-error {
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.15);
+  }
+
+  .glow-gold {
+    box-shadow: 0 0 24px rgba(255, 215, 0, 0.15);
+  }
+}
+
+/* ============================================================
+   Component Base Classes
+   ============================================================ */
+@layer components {
+  /* ---------- Buttons ---------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 cursor-pointer select-none;
+    min-height: 44px;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+    transform: none;
+  }
+
+  .btn-primary {
+    @apply btn px-6 py-3 text-white font-semibold;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    border-radius: var(--radius-btn);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+    filter: brightness(1.1);
+  }
+
+  .btn-primary-pill {
+    @apply btn-primary;
+    border-radius: var(--radius-pill);
+  }
+
+  .btn-secondary {
+    @apply btn px-6 py-3 font-medium;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-btn);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-ghost {
+    @apply btn px-4 py-2 font-medium;
+    background: transparent;
+    border: none;
+    color: var(--primary-light);
+    border-radius: var(--radius-btn);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: rgba(124, 58, 237, 0.08);
+  }
+
+  .btn-danger {
+    @apply btn px-6 py-3 text-white font-semibold;
+    background: var(--error);
+    border-radius: var(--radius-btn);
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.2);
+    filter: brightness(1.1);
+  }
+
+  .btn-sm {
+    @apply text-label px-4 py-2;
+    min-height: 36px;
+  }
+
+  .btn-lg {
+    @apply text-body-lg px-8 py-4 font-semibold;
+    min-height: 56px;
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--surface-2);
+    border-radius: var(--radius-card);
+    padding: 24px;
+  }
+
+  .card-glass {
+    @apply glass;
+    border-radius: var(--radius-card);
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  }
+
+  /* ---------- Inputs ---------- */
+  .input {
+    @apply w-full px-4 py-3 text-body text-text-primary outline-none transition-all duration-200;
+    background: var(--void);
+    border: 1px solid transparent;
+    border-radius: var(--radius-input);
+  }
+
+  .input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+  }
+
+  .input-with-icon {
+    @apply input pl-11;
+  }
+
+  /* ---------- Badges ---------- */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-label-xs font-medium uppercase;
+    border-radius: var(--radius-pill);
+  }
+
+  .badge-live {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+  }
+
+  .badge-primary {
+    @apply badge;
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--primary-light);
+  }
+
+  .badge-warning {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+  }
+
+  .badge-error {
+    @apply badge;
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--error);
+  }
+
+  /* ---------- Category Pills ---------- */
+  .pill {
+    @apply inline-flex items-center px-4 py-2 text-label font-medium cursor-pointer transition-all duration-200;
+    border-radius: var(--radius-pill);
+    background: var(--surface-3);
+    color: var(--text-secondary);
+  }
+
+  .pill:hover {
+    background: var(--surface-4);
+    color: var(--text-primary);
+  }
+
+  .pill-active {
+    @apply pill text-white;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  }
+
+  /* ---------- Section Header ---------- */
+  .section-header {
+    @apply flex items-center justify-between mb-6;
+  }
+
+  .section-title {
+    @apply text-h2 text-text-primary;
+  }
+
+  .section-link {
+    @apply text-label font-medium transition-colors duration-200;
+    color: var(--primary-light);
+  }
+
+  .section-link:hover {
+    color: var(--primary-glow);
+  }
+}
+
+/* ============================================================
+   Skeleton Loading Animation
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface-3) 50%,
+    var(--surface-2) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-card);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================================
+   Selection Styling
+   ============================================================ */
+::selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: white;
+}
+
+/* ============================================================
+   Focus Visible (Accessibility)
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Slider / Range Input Styling
+   ============================================================ */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  width: 100%;
+}
+
+input[type="range"]::-webkit-slider-track {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  cursor: pointer;
+  border: 2px solid var(--void);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.3);
+  margin-top: -6px;
+  transition: box-shadow 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.5);
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 3px;
+  border: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  cursor: pointer;
+  border: 2px solid var(--void);
+  box-shadow: 0 0 8px rgba(124, 58, 237, 0.3);
+}
+
+input[type="range"]:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Legacy Compatibility Overrides
+   Remaps old classes from game pages to Neon Void tokens
+   ============================================================ */
+
+/* Legacy background remapping */
+.bg-gray-900 { background-color: var(--void) !important; }
+.bg-gray-800 { background-color: var(--surface-2) !important; }
+.bg-gray-800\/50 { background-color: rgba(22, 22, 26, 0.5) !important; }
+.bg-gray-700 { background-color: var(--surface-3) !important; }
+
+/* Legacy border remapping */
+.border-gray-800 { border-color: rgba(255, 255, 255, 0.06) !important; }
+.border-gray-700 { border-color: rgba(255, 255, 255, 0.08) !important; }
+
+/* Legacy text remapping */
+.text-gray-400 { color: var(--text-muted) !important; }
+.text-gray-500 { color: rgba(255, 255, 255, 0.3) !important; }
+.text-gray-300 { color: var(--text-secondary) !important; }
+
+/* Legacy .card class — used extensively in game pages */
+.card {
+  background-color: var(--surface-2);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Legacy gradient-text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Legacy .input — dark well style */
+.input {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  background: var(--void);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-input);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input:focus {
+  border-color: rgba(124, 58, 237, 0.4);
+}
+
+/* Ensure minimum contrast for green/red results */
+.text-green-500 { color: var(--success) !important; }
+.text-green-400 { color: #34D399 !important; }
+.text-red-500 { color: var(--error) !important; }
+.text-red-400 { color: #F87171 !important; }
+.bg-green-900\/20 { background-color: rgba(16, 185, 129, 0.1) !important; }
+.bg-red-900\/20 { background-color: rgba(239, 68, 68, 0.1) !important; }
+.bg-blue-900\/20 { background-color: rgba(59, 130, 246, 0.1) !important; }
+.bg-yellow-900\/20 { background-color: rgba(245, 158, 11, 0.1) !important; }
+.border-green-500 { border-color: rgba(16, 185, 129, 0.3) !important; }
+.border-red-500 { border-color: rgba(239, 68, 68, 0.3) !important; }
+.border-blue-500 { border-color: rgba(59, 130, 246, 0.3) !important; }
+.border-yellow-500 { border-color: rgba(245, 158, 11, 0.3) !important; }
+
+/* Legacy game page container — remove min-width, apply void bg */
+.min-h-screen.bg-gray-900 {
+  min-height: calc(100vh - 56px) !important;
+  background-color: transparent !important;
+}
+
+/* Legacy header inside game pages — hide it (GameLayout has its own) */
+.min-h-screen > header.border-b.border-gray-800 {
+  display: none !important;
+}
